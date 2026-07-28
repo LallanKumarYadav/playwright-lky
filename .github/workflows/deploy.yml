@@ -10,8 +10,8 @@ jobs:
   test:
     env:
       MONGODB_CLUSTER_ADDRESS: lky-cluster.o0cssef.mongodb.net
-      MONGODB_USERNAME: lallanyadav_db_user
-      MONGODB_PASSWORD: npc2Ag8Qhs7miJlz
+      MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME}}
+      MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
       PORT: 8080
 
     environment: testing
