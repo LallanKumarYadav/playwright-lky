@@ -26,6 +26,7 @@ jobs:
               exit 1
               ;;
           esac
+          echo "Resolved environment: $ENV_NAME"
           echo "target_env=$ENV_NAME" >> "$GITHUB_OUTPUT"
 
   test:
