@@ -7,9 +7,32 @@ on:
 env:
   MONGODB_DB_NAME: gha-demo
 jobs:
+  resolve-env:
+    runs-on: ubuntu-latest
+    outputs:
+      target_env: ${{ steps.pick.outputs.target_env }}
+    steps:
+      - name: Resolve environment from branch
+        id: pick
+        run: |
+          BRANCH="${GITHUB_REF_NAME}"
+          case "$BRANCH" in
+            release/3.1.5) ENV_NAME="test1" ;;
+            release/3.1.6) ENV_NAME="test2" ;;
+            release/3.1.7) ENV_NAME="test3" ;;
+            main) ENV_NAME="test4" ;;
+            *)
+              echo "No environment mapping for branch: $BRANCH"
+              exit 1
+              ;;
+          esac
+          echo "target_env=$ENV_NAME" >> "$GITHUB_OUTPUT"
+
   test:
+    needs: resolve-env
     # Runs only in the testing env
-    environment: test1
+    environment:
+      name: ${{ needs.resolve-env.outputs.target_env }}
     env:
       MONGODB_CLUSTER_ADDRESS: lky-cluster.o0cssef.mongodb.net
       MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME}}
